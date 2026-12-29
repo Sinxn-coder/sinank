@@ -8,6 +8,7 @@ import {
 } from "react-icons/si";
 import { InteractiveTerminal } from '../components/InteractiveTerminal';
 import { Hero } from '../components/Hero';
+import { Services } from '../components/Services';
 
 const skillCategories = [
   {
@@ -329,6 +330,7 @@ export default function Home() {
         <nav className="nav-pill">
           <ul className="nav-pill-links">
             <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
           </ul>
@@ -344,6 +346,7 @@ export default function Home() {
       <div className={`mobile-menu-overlay ${isMobileMenuOpen ? 'open' : ''}`}>
         <ul className="mobile-menu-links">
           <li><a href="#about" onClick={() => setIsMobileMenuOpen(false)}>About</a></li>
+          <li><a href="#services" onClick={() => setIsMobileMenuOpen(false)}>Services</a></li>
           <li><a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>Projects</a></li>
           <li><a href="#skills" onClick={() => setIsMobileMenuOpen(false)}>Skills</a></li>
           <li><a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</a></li>
@@ -386,6 +389,8 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
+      <Services />
+
       <section id="projects" className="projects-scroll-container" ref={projectsSectionRef}>
         <div className="projects-sticky-wrapper">
           <h2 className="section-title projects-title animate-on-scroll">Featured <span>Projects</span></h2>
