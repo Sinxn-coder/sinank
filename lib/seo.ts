@@ -10,7 +10,7 @@ const person = `${site}/#sinan`;
 const studio = `${site}/#etriq`;
 const website = `${site}/#website`;
 
-export const pageMeta = (title: string, description: string, path: string, image = "/og.png"): Metadata => ({
+export const pageMeta = (title: string, description: string, path: string, image = "home", alt = "Sinan K, web and app developer in Kozhikode"): Metadata => ({
   title,
   description,
   alternates: { canonical: path },
@@ -21,9 +21,9 @@ export const pageMeta = (title: string, description: string, path: string, image
     siteName: "Sinan K",
     locale: "en_IN",
     type: "website",
-    images: [{ url: image, width: 1200, height: 630 }],
+    images: [{ url: `/share/${image}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt }],
   },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [{ url: `/share/${image}.jpg`, alt }] },
 });
 
 // Nearest place first. Only add places you really take work from.
@@ -57,7 +57,7 @@ export const identity = [
     name: "Etriq",
     description: "Software studio building websites, apps, online stores, business software and AI tools.",
     url: "https://www.etriq.online/",
-    image: `${site}/og.png`,
+    image: `${site}/share/home.jpg`,
     email: contact.email,
     telephone: contact.tel.slice(4),
     founder: { "@id": person },
@@ -120,7 +120,7 @@ export const projectData = (id: string) => {
     name: p.name,
     description: p.summary,
     url: `${site}/work/${id}`,
-    image: `${site}/og/${id}.jpg`,
+    image: `${site}/share/${id}.jpg`,
     creator: { "@id": person },
     sameAs: p.link.href,
   };
@@ -133,7 +133,7 @@ export const postData = (post: Post) => ({
   description: post.description,
   url: `${site}/blogs/${post.slug}`,
   mainEntityOfPage: `${site}/blogs/${post.slug}`,
-  image: `${site}/og/${post.slug}.jpg`,
+  image: `${site}/share/${post.slug}.jpg`,
   datePublished: post.date,
   inLanguage: "en",
   author: { "@id": person },

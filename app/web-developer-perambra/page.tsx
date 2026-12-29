@@ -10,8 +10,7 @@ import { identity, localData, localPage, pageMeta, questionsData, trail } from "
 export const metadata = pageMeta(
   "Web Developer for Perambra, Kozhikode | Sinan K",
   "Websites, apps and online stores for shops, clinics, schools and other businesses in Perambra and Kozhikode. Talk to the developer directly, in Malayalam or English.",
-  localPage,
-);
+  localPage, "perambra", "Websites and apps for Perambra, by Sinan K");
 
 // Each idea points to a project that already does it.
 const ideas = [

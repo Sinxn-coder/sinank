@@ -19,7 +19,7 @@ const find = (slug: string) => posts.find((p) => p.slug === slug)!;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = find((await params).slug);
-  const meta = pageMeta(`${post.search} | Sinan K`, post.description, `/blogs/${post.slug}`, `/og/${post.slug}.jpg`);
+  const meta = pageMeta(`${post.search} | Sinan K`, post.description, `/blogs/${post.slug}`, post.slug, post.title);
   return {
     ...meta,
     openGraph: { ...meta.openGraph, title: post.title, type: "article", publishedTime: post.date, authors: ["Sinan K"] },

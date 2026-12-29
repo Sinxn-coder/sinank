@@ -18,7 +18,7 @@ const find = (id: string) => projects.find((p) => p.id === id)!;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const { summary } = find(id);
-  return pageMeta(`${cases[id].search} | Sinan K`, summary, `/work/${id}`, `/og/${id}.jpg`);
+  return pageMeta(`${cases[id].search} | Sinan K`, summary, `/work/${id}`, id, cases[id].search);
 }
 
 export default async function ProjectPage({ params }: Props) {

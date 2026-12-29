@@ -10,8 +10,7 @@ import { blogData, identity, pageMeta, trail } from "../../lib/seo";
 export const metadata = pageMeta(
   "Blog on AI, software and small business | Sinan K",
   "Clear, researched articles by Sinan K on AI, building software and helping small businesses get found online.",
-  "/blogs",
-);
+  "/blogs", "blog", "Blog by Sinan K");
 
 export default function Blog() {
   return (
