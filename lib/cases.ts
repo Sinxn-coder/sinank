@@ -1,0 +1,187 @@
+export type Shot = { image: string; alt: string; title: string; text: string; size?: [number, number] };
+
+export type Case = {
+  /** Page title in search results: the name, then what people would search for. */
+  search: string;
+  client: string;
+  status: string;
+  brief: string;
+  answer: string;
+  highlight?: { title: string; text: string; ask: string; reply: string };
+  shots: Shot[];
+  also: string[];
+  now: string;
+  /** Show the client's review from lib/content.ts on this page. */
+  review?: boolean;
+};
+
+// Only confirmed facts belong here: visitors read these pages as a record of real work.
+export const cases: Record<string, Case> = {
+  minibakes: {
+    search: "MiniBakes, a bakery website with online ordering",
+    client: "Mini Bakes, a bakery in Żebbuġ, Malta",
+    status: "Live",
+    brief:
+      "Mini Bakes makes celebration cakes to order and runs cupcake decorating classes. Customers got in touch through Instagram and WhatsApp, so every size, flavour and price had to be explained in messages.",
+    answer:
+      "I built a website where customers see it all for themselves and send a complete order, with an admin panel behind it so the bakery can run everything without a developer.",
+    highlight: {
+      title: "Run the shop by chatting",
+      text: "The admin panel connects to ChatGPT. Instead of hunting through screens, the owner can type what they want in plain words and have it done.",
+      ask: "Change the 6 inch round cake to €48",
+      reply: "Done. The new price is on the menu.",
+    },
+    shots: [
+      {
+        image: "/work/minibakes-menu.webp",
+        alt: "MiniBakes menu with decorated cakes, sizes, prices and Add to Order buttons",
+        title: "A menu that answers the questions",
+        text: "Seven categories, from cakes to brownies. Every item shows how many it serves, the flavours and the price, and goes straight into the order.",
+      },
+      {
+        image: "/work/minibakes-classes.webp",
+        alt: "MiniBakes class calendar with booked and available dates",
+        title: "Class dates at a glance",
+        text: "Visitors see which days are free and request a decorating class for their home, venue or event.",
+      },
+      {
+        image: "/work/minibakes-phone.webp",
+        alt: "MiniBakes menu on a phone with search, categories and two cakes",
+        title: "Made for phones",
+        text: "Search, categories and ordering all fit a small screen, with WhatsApp one tap away.",
+        size: [390, 800],
+      },
+    ],
+    also: [
+      "Order list for viewing and managing every order",
+      "Products, prices, photos and descriptions the owner can edit",
+      "Cake customization options",
+      "Website content managed from the same panel",
+    ],
+    now: "The site is live. Customers can browse, choose their options and order in one place instead of relying only on direct messages.",
+    review: true,
+  },
+  liblet: {
+    search: "Liblet, a campus library management system",
+    client: "Kamaliya Campus Central Library",
+    status: "In use, new version in development",
+    brief:
+      "The campus library was run by hand. Students couldn’t tell whether a book was on the shelf without going to look, and librarians had to keep track of every copy themselves.",
+    answer:
+      "I built one system for both sides of the desk: an app where students find, reserve and renew books, and a desktop app where librarians issue, return and check every copy.",
+    shots: [
+      {
+        image: "/work/liblet-search.webp",
+        alt: "Liblet catalogue showing one book on the shelf and one that can be reserved",
+        title: "Know before you walk over",
+        text: "Search shows which copies are on the shelf and where. If they’re all out, one tap joins the waiting list.",
+      },
+      {
+        image: "/work/liblet-card.webp",
+        alt: "Liblet digital library card with a QR code",
+        title: "The library card is on your phone",
+        text: "Each member carries a digital ID with a QR code. The librarian scans it to lend a book.",
+      },
+      {
+        image: "/work/liblet-desk.webp",
+        alt: "Liblet librarian screen with a scan field and a log of issued and returned books",
+        title: "A calmer front desk",
+        text: "Librarians scan a barcode to issue or return a book, and every action is logged.",
+      },
+    ],
+    also: [
+      "Pickup timers that only count down while the library is open",
+      "Separate borrowing limits for students and teachers",
+      "Printable clearance slips for graduating students",
+      "Accounts created by librarians, with no public sign-up",
+    ],
+    now: "An earlier version is in use on campus. I’m building an improved one from the feedback. The screens here come from the product demo.",
+    review: true,
+  },
+  aynal: {
+    search: "Aynal, a mosque management app",
+    client: "A mosque community in Kerala",
+    status: "In development",
+    brief:
+      "A mosque looks after much more than prayer times: family records, monthly contributions, special collections and announcements. General prayer apps don’t cover any of that for one particular community.",
+    answer:
+      "I designed a private app around the way a mosque works. Each family has its own account, and the committee manages records, money and notices from the admin side.",
+    shots: [
+      {
+        image: "/work/aynal-features.webp",
+        alt: "Aynal features: local prayer timings, notice board, dues and fundraising, qibla and tasbeeh",
+        title: "The daily things in one place",
+        text: "Jama’at times set by the mosque’s own committee, a notice board, dues and fundraising, plus a qibla compass and tasbeeh counter.",
+        size: [1280, 600],
+      },
+    ],
+    also: [
+      "Family accounts with their own profile and records",
+      "Monthly contributions and special collections",
+      "Announcements from the committee",
+      "Database rules that control who can read each record",
+      "Invite codes, so only the community can join",
+    ],
+    now: "Several core parts are built and tested, and work continues.",
+  },
+  vaaniqa: {
+    search: "VaaniQA, testing for Malayalam AI voice agents",
+    client: "My own product, for teams building voice agents",
+    status: "Working prototype",
+    brief:
+      "An AI voice agent can sound fluent and still be wrong, like confirming an appointment before checking that the slot is free. It’s even harder to catch in Malayalam, where people mix in English as they speak.",
+    answer:
+      "I built a workspace that reads a conversation, compares it with the rules the agent should follow, and points to the exact line where it went wrong.",
+    shots: [
+      {
+        image: "/work/vaaniqa-lab.webp",
+        alt: "VaaniQA Test Lab with a Malayalam conversation and the behaviour expected",
+        title: "Say what should have happened",
+        text: "Paste a conversation or transcribe a recording, then describe how the agent was supposed to respond.",
+      },
+      {
+        image: "/work/vaaniqa-result.webp",
+        alt: "VaaniQA demo result scoring language and context with evidence for each",
+        title: "Scores that show their evidence",
+        text: "Language and context are judged separately, each with its reasons. If something can’t be judged, it says so. This is the built-in demo result.",
+      },
+    ],
+    also: [
+      "Test scenarios generated from the agent’s own rules",
+      "Suggested rewording for unnatural replies",
+      "Review by a native speaker, kept apart from the AI’s score",
+      "A dataset that records where each conversation came from",
+    ],
+    now: "The prototype works and the code is public. Connecting it directly to live voice platforms comes next.",
+  },
+  devdeck: {
+    search: "DevDeck, a desktop workspace for developers",
+    client: "My own product, for developers",
+    status: "In development",
+    brief:
+      "Working on a few projects at once means jumping between a terminal, a Git client, an API tester and a pile of config files just to see what’s going on.",
+    answer:
+      "I’m building one desktop app that keeps those tools together, project by project. It stores its data on your computer, not in the cloud.",
+    shots: [
+      {
+        image: "/work/devdeck-api.webp",
+        alt: "DevDeck API workspace with a request address, query parameters and headers",
+        title: "Test an API without switching apps",
+        text: "Build a request with its parameters, headers and body, then read the formatted reply.",
+      },
+      {
+        image: "/work/devdeck-env.webp",
+        alt: "DevDeck environment check with a project selector",
+        title: "Check settings, keep secrets hidden",
+        text: "It finds missing environment variables by name and never shows their values.",
+      },
+    ],
+    also: [
+      "See which ports your projects are using",
+      "Read-only Git status for each project",
+      "Command history with secrets left out",
+      "A native app built with Tauri and Rust",
+    ],
+    now: "It’s in active development and there’s no release date yet. The code is public.",
+  },
+};

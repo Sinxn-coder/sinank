@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sinan K - Resume</title>
+<!-- To update the PDF: edit this file, open it in Chrome, print to PDF on A4, and save it as public/Sinan_K_Resume.pdf -->
+<style>
+@page { size: A4; margin: 12.5mm 15mm 11mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 10pt/1.35 Calibri, Carlito, Arial, sans-serif; color: #1a1a1a; font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: 23pt; line-height: 1; letter-spacing: -0.01em; }
+.role { margin-top: 4pt; font-size: 11.5pt; color: #333; }
+.contact { margin-top: 4pt; }
+.contact a { color: #1a4f9c; }
+h2 { margin: 9.5pt 0 4pt; padding-bottom: 1.5pt; font-size: 11.5pt; line-height: 1.2; border-bottom: 0.75pt solid #1a1a1a; }
+h3 { display: flex; justify-content: space-between; font-size: 10.5pt; }
+h3 span { font-weight: 400; }
+.sub { margin-bottom: 2pt; color: #333; }
+.sub a { color: #1a4f9c; }
+ul { padding-left: 11pt; }
+li { margin-bottom: 1.8pt; }
+article + article { margin-top: 5.5pt; }
+.skills p { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sinan K</h1>
+  <p class="role">Full-Stack and AI Engineer, Founder of Etriq</p>
+  <p class="contact">Kozhikode, Kerala, India | <a href="tel:+919846170136">+91 98461 70136</a> | <a href="mailto:sinan@etriq.online">sinan@etriq.online</a> | <a href="https://www.sinank.in">www.sinank.in</a> | <a href="https://github.com/Sinxn-coder">github.com/Sinxn-coder</a></p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Engineer who works directly with customers, from the first conversation to a system they run every day. Founder of Etriq since 2023, with a live online store for a bakery in Malta and a library system in use on a campus in Kerala. Builds web, mobile and desktop software, plus AI tools including LLM evaluation for voice agents. Seeking a Forward Deployed Engineer role.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <article>
+    <h3>Founder and Full-Stack Engineer, Etriq <span>Jan 2023 – Present</span></h3>
+    <p class="sub">Freelance software studio, Kozhikode | <a href="https://etriq.online">etriq.online</a></p>
+    <ul>
+      <li>Own customer projects end to end: discovery, scope, interface design, development, deployment and support, working directly with each client.</li>
+      <li><b>MiniBakes (<a href="https://minibakes.shop">minibakes.shop</a>):</b> Moved a Malta bakery’s ordering from Instagram and WhatsApp messages to a dedicated store, by building a catalog, cake customization, class requests and an admin panel for orders, products and prices.</li>
+      <li>Connected the MiniBakes admin panel to ChatGPT, so the owner can manage the shop by typing plain-language requests.</li>
+      <li><b>Liblet (<a href="https://liblet.etriq.online">liblet.etriq.online</a>):</b> Replaced a manual campus library process with one system for students and librarians, by building a Flutter app and a Windows admin app on Supabase and PostgreSQL. Covers reservations, waiting lists, barcode lending and QR code member cards.</li>
+      <li>Deployed Liblet to Kamaliya Campus Central Library, released updates through version 1.5.1, and am building the next version from user feedback.</li>
+      <li><b>Aynal:</b> Designed a private mosque management app with family accounts, contributions and announcements, using database rules to control who can read each record. In development.</li>
+      <li>Built a SaaS platform with AI price analytics and profit insights for e-commerce businesses.</li>
+    </ul>
+  </article>
+</section>
+
+<section>
+  <h2>AI and Developer Tools</h2>
+  <article>
+    <h3>VaaniQA, quality testing for AI voice agents <span>2026</span></h3>
+    <p class="sub">TypeScript, React, Express, OpenAI API, Supabase | <a href="https://github.com/Sinxn-coder/VaaniQA">github.com/Sinxn-coder/VaaniQA</a></p>
+    <ul>
+      <li>Built a working prototype that finds where voice agents go wrong in Malayalam and mixed-language calls, scoring language and context separately and quoting the transcript as evidence.</li>
+      <li>Made LLM results dependable with structured outputs, schema validation, evidence checks, retries and rate limiting, backed by automated tests.</li>
+      <li>Added audio transcription, test scenarios generated from business rules, and native-speaker review to check the model’s scores.</li>
+      <li>Protected user data with row-level security and by storing evaluation metadata without conversation transcripts.</li>
+    </ul>
+  </article>
+  <article>
+    <h3>DevDeck, local-first developer workspace <span>2026, in development</span></h3>
+    <p class="sub">Tauri, Rust, React, SQLite | <a href="https://github.com/Sinxn-coder/devdeck">github.com/Sinxn-coder/devdeck</a></p>
+    <ul>
+      <li>Building a desktop app that brings projects, Git status, ports, environment checks and API requests into one place.</li>
+      <li>Designed it to run without shell access and to report missing environment variables without exposing their values.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <p><b>Languages:</b> TypeScript, JavaScript, Python, Dart, Rust, SQL, HTML, CSS</p>
+  <p><b>AI:</b> OpenAI API, LLM evaluation, structured outputs, speech transcription, ChatGPT integration</p>
+  <p><b>Web, mobile and desktop:</b> React, Next.js, Tailwind CSS, Flutter, Tauri, Figma</p>
+  <p><b>Backend and data:</b> Node.js, Express, REST APIs, PostgreSQL, Supabase, Firebase, MySQL, MongoDB, SQLite, Docker, Git</p>
+  <p><b>Working with customers:</b> Requirements gathering, scoping, prototyping, launch, handover and support</p>
+</section>
+
+<section>
+  <h2>Education and Certifications</h2>
+  <h3>Bachelor of Computer Applications, Manipal University Jaipur <span>2025 – 2028 (expected)</span></h3>
+  <p>Full Stack Development, Microsoft | Flutter Development, Google | Web Development, Meta</p>
+</section>
+</body>
+</html>

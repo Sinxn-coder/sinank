@@ -1,27 +1,37 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anek_Malayalam } from "next/font/google";
+import Script from "next/script";
+import { QuickContact } from "../components/QuickContact";
+import { site } from "../lib/seo";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+const anek = Anek_Malayalam({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-anek",
+});
 
 export const metadata: Metadata = {
-  title: "Sinan K | Professional Portfolio",
-  description: "Full Stack Developer Portfolio of Sinan K",
-  icons: {
-    icon: "/me.webp",
-  },
+  metadataBase: new URL(site),
+  authors: [{ name: "Sinan K", url: site }],
+  // Lets search results show full-size images and longer quotes.
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#f5f3f8" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
+      <body>
         {children}
+        <QuickContact />
+        {/* Visitor stats. Only counts the real site, not localhost or previews. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="b12563b2-8674-40e7-abb2-a15d1412a7d8"
+          data-domains="www.sinank.in,sinank.in,sinank.vercel.app"
+        />
       </body>
     </html>
   );

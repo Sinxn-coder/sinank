@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+import { site } from "../lib/seo";
+
+export const dynamic = "force-static";
+
+// Open to every crawler, including the ones AI assistants use.
+export default function robots(): MetadataRoute.Robots {
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${site}/sitemap.xml` };
+}
