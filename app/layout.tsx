@@ -24,8 +24,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
       <body>
-        {/* Some phone browsers ignore themeColor and copy whatever touches the top edge. */}
-        <div className="top-edge" aria-hidden="true" />
+        {/* Colours the browser bars on iPhone. See .bar-tint. */}
+        <i className="bar-tint" data-edge="top" aria-hidden="true" />
+        <i className="bar-tint" data-edge="bottom" aria-hidden="true" />
         {children}
         <QuickContact />
         {/* Visitor stats. Only counts the real site, not localhost or previews. */}
