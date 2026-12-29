@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { projects } from "../lib/content";
+import { heroProjects } from "../lib/content";
 
 const HeroSolid = dynamic(() => import("./HeroSolid").then((m) => m.HeroSolid), { ssr: false });
 
@@ -56,7 +56,7 @@ export function Hero() {
           I build{" "}
           <a className="hero-word tone-minibakes" {...linkTo("minibakes")}>websites</a>,{" "}
           <a className="hero-word tone-liblet" {...linkTo("liblet")}>apps</a> and{" "}
-          <a className="hero-word tone-vaaniqa" {...linkTo("vaaniqa")}>AI&nbsp;tools</a> for any business.
+          <a className="hero-word tone-chatishai" {...linkTo("chatishai")}>AI&nbsp;tools</a> for any business.
         </h1>
         <p>
           I&rsquo;m Sinan K, a web and app developer in Kozhikode and the founder of Etriq. I work with businesses in Perambra, Kozhikode and all over Kerala.
@@ -70,7 +70,7 @@ export function Hero() {
       <div className="hero-stage">
         {solid && <HeroSolid onFail={goFlat} />}
         <nav className="hero-slabs" aria-label="Projects">
-          {projects.map((p) => (
+          {heroProjects.map((p) => (
             <a key={p.id} className={`hero-slab tone-${p.id}`} data-hot={hot === p.id || undefined} {...linkTo(p.id)}>
               <span>{p.name}</span>
             </a>

@@ -121,7 +121,7 @@ export function Contact() {
           <li className="tone-aynal" style={order(2)}>
             <a href={contact.tel} data-umami-event="Phone"><FiPhone aria-hidden="true" />{contact.phone}</a>
           </li>
-          <li className="tone-vaaniqa" style={order(3)}>
+          <li className="tone-chatishai" style={order(3)}>
             <a href={contact.github} target="_blank" rel="noreferrer"><FiGithub aria-hidden="true" />GitHub</a>
           </li>
           <li className="tone-devdeck" style={order(4)}>

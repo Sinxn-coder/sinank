@@ -8,6 +8,7 @@
   --marigold: #ffb800;
   --grape: #a985f5;
   --orchid: #f78fdf;
+  --aqua: #4cc4d9;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(3.5rem, 6vw, 5.5rem);
   --edge: max(var(--gutter), (100vw - 84rem) / 2);
@@ -19,7 +20,8 @@
 .tone-minibakes { --tone: var(--ruby); }
 .tone-liblet { --tone: var(--leaf); }
 .tone-aynal { --tone: var(--marigold); }
-.tone-vaaniqa { --tone: var(--grape); }
+.tone-chatishai { --tone: var(--grape); }
+.tone-vaaniqa { --tone: var(--aqua); }
 .tone-devdeck { --tone: var(--orchid); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1196,7 +1198,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   .reviews-head h2 { font-size: clamp(1.3rem, 6.4vw, 2rem); white-space: nowrap; }
   .reviews-arrows button { width: 2.75rem; height: 2.75rem; }
-  .reviews-names { gap: 0 clamp(0.6rem, 3.2vw, 1.5rem); }
+  /* Two short rows that stop before the contact button. */
+  .reviews-names { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(0.9rem, 5vw, 1.5rem); padding-right: 5.5rem; }
   .reviews-names button { font-size: clamp(0.85rem, 3.9vw, 1.15rem); }
   .ring { --gap: 88%; --thick: 1.5rem; }
   .review { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; width: 76vw; min-height: 27rem; padding: 0 1.5rem 1.5rem; }

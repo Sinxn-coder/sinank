@@ -8,7 +8,7 @@ export type Project = {
   link: { label: string; href: string };
 };
 
-// Left-to-right order of the hero slabs, chosen so neighbouring colours mix cleanly.
+// The first five are the hero slabs from left to right, chosen so neighbouring colours mix cleanly.
 export const projects: Project[] = [
   {
     id: "minibakes",
@@ -38,13 +38,13 @@ export const projects: Project[] = [
     link: { label: "Visit site", href: "https://liblet.etriq.online" },
   },
   {
-    id: "vaaniqa",
-    name: "VaaniQA",
-    summary: "Tests AI voice agents against real scenarios, Malayalam first, and shows where they go wrong.",
-    stack: "TypeScript, React, Express, OpenAI",
-    image: "/work/vaaniqa.webp",
-    alt: "VaaniQA home page flagging an unverified booking in a transcript",
-    link: { label: "View code", href: "https://github.com/Sinxn-coder/VaaniQA" },
+    id: "chatishai",
+    name: "Chatish AI",
+    summary: "AI customer support platform. A business teaches it what it knows, and it answers customers on their website.",
+    stack: "Next.js, TypeScript, Convex, OpenAI, AWS",
+    image: "/work/chatishai.webp",
+    alt: "Chatish AI home page reading AI support that feels human, beside a chat window",
+    link: { label: "Visit site", href: "https://chatishai.com" },
   },
   {
     id: "devdeck",
@@ -55,10 +55,22 @@ export const projects: Project[] = [
     alt: "DevDeck overview screen with projects and local runtime panels",
     link: { label: "View code", href: "https://github.com/Sinxn-coder/devdeck" },
   },
+  {
+    id: "vaaniqa",
+    name: "VaaniQA",
+    summary: "Tests AI voice agents against real scenarios, Malayalam first, and shows where they go wrong.",
+    stack: "TypeScript, React, Express, OpenAI",
+    image: "/work/vaaniqa.webp",
+    alt: "VaaniQA home page flagging an unverified booking in a transcript",
+    link: { label: "View code", href: "https://github.com/Sinxn-coder/VaaniQA" },
+  },
 ];
 
-// The first two are shown larger, so lead with the live products.
-export const workOrder = ["minibakes", "liblet", "aynal", "vaaniqa", "devdeck"];
+// The hero has room for five slabs.
+export const heroProjects = projects.filter((p) => p.id !== "vaaniqa");
+
+// Phones show the first three on stage, so lead with the live products.
+export const workOrder = ["minibakes", "chatishai", "liblet", "aynal", "vaaniqa", "devdeck"];
 
 export const services = [
   { id: "web", title: "Websites and web apps", text: "From a simple business site to a full product with accounts and a database." },
@@ -91,7 +103,7 @@ export const needs = [
   { label: "Website", phrase: "a website", tone: "minibakes" },
   { label: "App", phrase: "an app", tone: "aynal" },
   { label: "Online store", phrase: "an online store", tone: "liblet" },
-  { label: "Business software", phrase: "business software", tone: "vaaniqa" },
+  { label: "Business software", phrase: "business software", tone: "chatishai" },
   { label: "AI tool", phrase: "an AI tool", tone: "devdeck" },
 ] as const;
 
@@ -108,6 +120,7 @@ export const contact = {
 // A card with an empty quote shows as a draft on your computer and is left out of the live site.
 export const reviews = [
   { project: "minibakes", quote: "Really happy with how the website turned out. It looks beautiful and matches our brand perfectly.", name: "Megan", role: "Founder, MiniBakes" },
+  { project: "chatishai", quote: "Sinan has been instrumental in developing ChatishAI, handling full-stack development, AI integrations, backend architecture, and cloud infrastructure.", name: "Subrata", role: "Founder, Chatish AI" },
   { project: "liblet", quote: "A simple and efficient solution that makes managing our library so much easier.", name: "Fatah Nurani", role: "Manager, Kamaliya Campus" },
   { project: "aynal", quote: "Exactly what we needed to simplify mosque management and organize everything in one place.", name: "Muhammed C", role: "Mosque Committee Member" },
   { project: "vaaniqa", quote: "A thoughtful solution that makes voice AI testing more structured and straightforward.", name: "Shijin", role: "Product User, VaaniQA" },

@@ -14,7 +14,7 @@ const skills = [
   { use: "Websites", tone: "minibakes", tools: [["React", SiReact], ["Next.js", SiNextdotjs], ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Tailwind CSS", SiTailwindcss]] },
   { use: "Apps", tone: "aynal", tools: [["Flutter", SiFlutter], ["React Native", SiReact], ["Swift", SiSwift], ["Tauri", SiTauri]] },
   { use: "Servers and data", tone: "liblet", tools: [["Node.js", SiNodedotjs], ["Express", SiExpress], ["Python", SiPython], ["PostgreSQL", SiPostgresql], ["Supabase", SiSupabase], ["Firebase", SiFirebase], ["MySQL", SiMysql], ["MongoDB", SiMongodb]] },
-  { use: "Hosting and tools", tone: "vaaniqa", tools: [["AWS", FaAws], ["Google Cloud", SiGooglecloud], ["Docker", SiDocker], ["Git", SiGit], ["Figma", SiFigma]] },
+  { use: "Hosting and tools", tone: "chatishai", tools: [["AWS", FaAws], ["Google Cloud", SiGooglecloud], ["Docker", SiDocker], ["Git", SiGit], ["Figma", SiFigma]] },
 ] as const;
 
 const words = intro.split(" ");

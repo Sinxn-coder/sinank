@@ -5,7 +5,7 @@ import type { Question } from "../lib/questions";
 import { AskField } from "./AskField";
 import { QuestionArt } from "./QuestionArt";
 
-const tones = ["minibakes", "aynal", "liblet", "vaaniqa", "devdeck"];
+const tones = ["minibakes", "aynal", "liblet", "chatishai", "devdeck"];
 
 /** Answers stay in the page while closed, so search engines and find-in-page can read them. */
 export function Questions({ title, items, children }: { title: string; items: Question[]; children?: ReactNode }) {

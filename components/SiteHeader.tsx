@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 const links = [
   ["work", "Work", "minibakes"],
   ["services", "Services", "aynal"],
-  ["about", "About", "vaaniqa"],
+  ["about", "About", "chatishai"],
   ["blogs", "Blog", "devdeck"],
   ["contact", "Contact", "liblet"],
 ] as const;

@@ -61,6 +61,53 @@ export const cases: Record<string, Case> = {
     now: "The site is live. Customers can browse, choose their options and order in one place instead of relying only on direct messages.",
     review: true,
   },
+  chatishai: {
+    search: "Chatish AI, an AI customer support platform",
+    client: "Chatish AI, a customer support platform for businesses",
+    status: "Live",
+    brief:
+      "Support teams answer the same questions all day. A general chatbot can reply quickly, but it doesn’t know the business, and customers get stuck when it can’t help.",
+    answer:
+      "I built the whole platform: the dashboard, the AI that answers from a company’s own content, the backend, the billing, and the cloud setup it runs on.",
+    highlight: {
+      title: "Answers from what the business knows",
+      text: "Before it replies, the AI searches the company’s own pages, documents and FAQs for the right passage. The answer comes from there, and appears as it’s being written.",
+      ask: "What’s your refund policy on annual plans?",
+      reply: "We offer a prorated refund if you cancel within the first 30 days.",
+    },
+    shots: [
+      {
+        image: "/work/chatishai-inbox.webp",
+        alt: "Chatish AI inbox with a customer waiting for a person after an AI reply",
+        title: "The AI steps aside for a person",
+        text: "When a question needs a human, the conversation moves to the team’s inbox with everything said so far.",
+      },
+      {
+        image: "/work/chatishai-knowledge.webp",
+        alt: "Chatish AI knowledge sources with a synced website and an uploaded policy document",
+        title: "Teach it once",
+        text: "Point it at a website, upload documents or add FAQs. It keeps them in sync and learns from all of them.",
+        size: [1280, 508],
+      },
+      {
+        image: "/work/chatishai-widget.webp",
+        alt: "Chatish AI chat widget on a website, next to the code that installs it",
+        title: "On any website in one snippet",
+        text: "Businesses paste a few lines of code, and the chat appears on their own site.",
+        size: [1280, 592],
+      },
+    ],
+    also: [
+      "A separate, private workspace for each business",
+      "Protection against messages that try to trick the AI",
+      "Subscriptions and plan limits, with payments through Paddle",
+      "A Shopify integration for online stores",
+      "Conversation memory, so customers don’t repeat themselves",
+      "Hosting on AWS, with automatic releases",
+    ],
+    now: "The platform is live at chatishai.com. The screens here come from its website and show sample data. The code is private.",
+    review: true,
+  },
   liblet: {
     search: "Liblet, a campus library management system",
     client: "Kamaliya Campus Central Library",
