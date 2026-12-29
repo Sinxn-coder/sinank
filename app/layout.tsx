@@ -18,12 +18,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
-export const viewport: Viewport = { themeColor: "#f5f3f8" };
+export const viewport: Viewport = { themeColor: "#2fbf7b" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
       <body>
+        {/* Some phone browsers ignore themeColor and copy whatever touches the top edge. */}
+        <div className="top-edge" aria-hidden="true" />
         {children}
         <QuickContact />
         {/* Visitor stats. Only counts the real site, not localhost or previews. */}

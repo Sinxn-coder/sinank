@@ -85,6 +85,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 /* Header */
+/* Keeps the phone's status and address bars green while scrolling. */
+.top-edge { display: none; }
+@media (max-width: 760px) { .top-edge { display: block; position: fixed; z-index: 20; inset: 0 0 auto; height: 4px; background: var(--leaf); } }
+
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -1022,6 +1026,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes post-trace { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
 
 .post-progress { position: fixed; z-index: 30; inset: 0 0 auto; height: 6px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 760px) { .post-progress { top: 4px; } }
 @supports (animation-timeline: scroll()) { .post-progress { animation: post-progress linear both; animation-timeline: scroll(); } }
 @keyframes post-progress { to { transform: none; } }
 .post-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(6.5rem, 10vw, 8.5rem) var(--edge) clamp(3rem, 5vw, 4.5rem); background: var(--tone); }
