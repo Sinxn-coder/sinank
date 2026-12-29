@@ -27,7 +27,7 @@ export function Hero() {
   // The flat slabs finish arriving first, then turn solid.
   useEffect(() => {
     if (!canRun3D()) return;
-    const timer = setTimeout(() => setSolid(true), 1700);
+    const timer = setTimeout(() => setSolid(true), "covered" in document.documentElement.dataset ? 2700 : 1700);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     motion.addEventListener("change", goFlat);
     return () => {

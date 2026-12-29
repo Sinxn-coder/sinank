@@ -129,6 +129,24 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-slab[data-on] { transform: translateX(var(--left)); }
 .site-header:not([data-home], [data-scrolled]) .nav-slab { background: var(--ground); }
 
+/* Between pages: the logo's slabs keep time on a plain cover */
+.loader { display: none; position: fixed; inset: 0; z-index: 35; place-items: center; background: var(--ground); }
+.loader[data-phase] { display: grid; }
+.loader[data-phase="in"] { animation: loader-in 0.32s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.loader[data-phase="out"] { animation: loader-out 0.45s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.loader .site-mark { display: flex; height: 6.5rem; margin: 0; }
+.loader .site-mark i { width: 1.75rem; animation: loader-beat 0.9s ease-in-out infinite alternate; }
+.loader .site-mark i:nth-child(1) { animation-delay: -0.9s; }
+.loader .site-mark i:nth-child(2) { animation-delay: -0.72s; }
+.loader .site-mark i:nth-child(3) { animation-delay: -0.54s; }
+.loader .site-mark i:nth-child(4) { animation-delay: -0.36s; }
+.loader .site-mark i:nth-child(5) { animation-delay: -0.18s; }
+.loader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-covered] main *, [data-covered] main *::before, [data-covered] main *::after { animation-play-state: paused !important; }
+@keyframes loader-in { from { transform: translateY(100%); } }
+@keyframes loader-out { to { transform: translateY(-100%); } }
+@keyframes loader-beat { from { transform: scaleY(0.45); } to { transform: scaleY(1.2); } }
+
 /* Quick contact */
 .quick { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 9; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 0.5rem; pointer-events: none; transition: transform 0.45s var(--settle), opacity 0.25s, visibility 0.45s; }
 .quick[inert] { transform: translateY(150%); opacity: 0; visibility: hidden; }
@@ -837,6 +855,50 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes scene-knob { from { transform: none; } }
 @keyframes scene-burst { 0% { opacity: 1; transform: scale(0.3); } 60% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.1), calc(var(--y) + 22cqw)) rotate(calc(var(--r) * 1.6)); } }
 
+/* Error pages: slabs spell the number, and a 3D tool rises from behind the middle one */
+.lost { display: grid; grid-template-rows: auto minmax(17rem, 1fr); min-height: 100svh; overflow: clip; }
+.lost-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 26%; align-items: start; padding: clamp(6.5rem, 15svh, 9rem) var(--edge) 2rem; }
+.lost h1 { max-width: 8em; font-size: clamp(2.4rem, 4.2vw, 3.9rem); font-stretch: 112%; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.lost-copy p { max-width: 24em; font-size: 1.2rem; line-height: 1.4; }
+.lost-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+/* --u is the height everything is measured from, --face the size of the tool. */
+.lost-stage { --u: min(100cqh, 80cqw); --face: min(82cqh, 37cqw, 31rem); --digit: min(26cqw, var(--u) * 0.66); --foot: calc(var(--u) * 0.08); position: relative; container-type: size; }
+.lost-stage[data-code="404"] { --mix-1: #ff4300; --mix-2: #2f8a00; }
+.lost-stage[data-code="500"] { --mix-1: #a44bd6; --mix-2: #4a6ebe; }
+.lost-stage > span {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--n) * 32%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 36%;
+  height: calc(var(--u) * var(--k));
+  padding-bottom: var(--foot);
+  background: var(--tone);
+  font-size: var(--digit);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 0.72;
+  animation: lost-rise 0.9s calc(var(--n) * 0.12s) var(--settle) backwards;
+}
+.lost-stage > :nth-child(1) { --n: 0; --k: 0.88; }
+.lost-stage > :nth-child(3) { --n: 1; --k: 0.62; }
+.lost-stage > :nth-child(4) { --n: 2; --k: 0.76; padding-right: 5%; }
+/* The darker strips where neighbouring slabs overlap. */
+.lost-stage > :nth-child(3)::before, .lost-stage > :nth-child(4)::before { content: ""; position: absolute; left: 0; bottom: 0; width: 11.2%; background: var(--mix-1); height: 100%; }
+.lost-stage > :nth-child(4)::before { height: 81.6%; background: var(--mix-2); }
+.lost-peek { position: absolute; pointer-events: none; left: 32%; bottom: calc(var(--u) * 0.62); display: flex; justify-content: center; align-items: flex-end; width: 36%; height: calc(var(--face) * 0.72); clip-path: inset(-50% -50% 0); }
+.lost-peek canvas { flex: none; width: calc(var(--face) * 1.35); height: var(--face); margin-bottom: calc(var(--face) * -0.28); translate: 0 74%; transition: translate 1s cubic-bezier(0.6, 0, 0.2, 1); will-change: translate; }
+.lost-peek canvas[data-on] { translate: 0; }
+/* Point at the middle slab and it ducks. */
+@media (hover: hover) { .lost-stage:has(> :nth-child(3):hover) .lost-peek canvas { translate: 0 74%; } }
+.site-header:has(+ .lost) .nav-slab { background: var(--tone) !important; }
+/* Lifts the digits clear of the chat button on the smallest phones. */
+@media (max-width: 345px) { .lost .lost-stage { --digit: 28cqw; --foot: 5.6rem; } }
+@keyframes lost-rise { from { transform: translateY(101%); } }
+
 /* Project pages */
 .case { --edge: max(var(--gutter), (100vw - 84rem) / 2); overflow-x: clip; }
 .case h2 { margin-bottom: 0.75rem; }
@@ -847,6 +909,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case-device img { width: 103%; max-width: none; box-shadow: -1.5rem 2.5rem 4rem rgb(42 11 38 / 0.35); transform: rotateY(-20deg) rotateX(7deg) rotateZ(1deg); animation: device-in 1.2s var(--settle) backwards; transition: transform 0.9s var(--settle); }
 .case-device:hover img { transform: rotateY(-6deg) rotateX(2deg); }
 @keyframes device-in { from { transform: translateY(18%) rotateY(-55deg) rotateX(14deg); opacity: 0; } }
+/* A flat arrangement: a colour panel, a browser window and a phone. Sizes are shares of its width. */
+.case-show { position: relative; container-type: inline-size; aspect-ratio: 100 / 74; width: 100%; max-width: 44rem; margin-left: auto; }
+.case-show::before { content: ""; position: absolute; inset: 0; border-radius: 1.5rem; background: color-mix(in oklab, var(--tone) 38%, #fff); animation: show-panel 0.9s var(--settle) backwards; }
+.case-window { position: absolute; left: 7cqw; top: 8.5cqw; width: 86cqw; overflow: hidden; border-radius: 1.5cqw; background: #fff; box-shadow: 0 0 0 1px rgb(42 11 38 / 0.08), 0 2.5cqw 5cqw -1cqw rgb(42 11 38 / 0.28); transition: transform 0.7s var(--settle); animation: show-window 1s 0.25s var(--settle) backwards; }
+.case-window p { max-width: none; margin: 0; padding: 0.95cqw 0 0.65cqw; background: #fff; font-size: max(0.7rem, 1.9cqw); font-weight: 600; line-height: 1.4; text-align: center; }
+.case-window img { display: block; width: 100%; height: auto; }
+.case-phone { position: absolute; right: 3cqw; bottom: -4cqw; width: 21cqw; height: auto; border: 0.75cqw solid var(--ink); border-radius: 3.4cqw; background: var(--ink); box-shadow: 0 2.5cqw 5cqw -0.5cqw rgb(42 11 38 / 0.45); transition: transform 0.7s var(--settle); animation: show-phone 1s 0.6s var(--settle) backwards; }
+.case-show:hover .case-window { transform: translateY(-1cqw); }
+.case-show:hover .case-phone { transform: translateY(-2.5cqw); }
+@keyframes show-panel { from { clip-path: inset(100% 0 0 round 1.5rem); } to { clip-path: inset(0 round 1.5rem); } }
+@keyframes show-window { from { transform: translateY(14cqw); opacity: 0; } }
+@keyframes show-phone { from { transform: translateY(22cqw); opacity: 0; } }
 .case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; padding: 1.75rem var(--edge); border-bottom: 1px solid #d9d0dc; }
 .case-facts dt { color: var(--ink-soft); }
 .case-facts dd { font-size: 1.15rem; font-weight: 650; line-height: 1.35; }
@@ -1187,6 +1261,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .case-hero h1 { font-size: clamp(3rem, 16vw, 6rem); }
   .case-intro p { font-size: 1.15rem; }
   .case-device img { width: 100%; }
+  .case-show { max-width: none; margin-bottom: 0.75rem; }
+  .case-show::before { border-radius: 1rem; }
+  .lost-copy { grid-template-columns: minmax(0, 1fr); padding: 6.5rem var(--edge) 1.5rem; }
+  .lost h1 { font-size: clamp(2.3rem, 11vw, 3.5rem); }
+  .lost-copy p { font-size: 1.1rem; }
+  .lost-stage { --u: min(100cqh, 85cqw); --face: min(72cqh, 50cqw); --digit: min(33cqw, var(--u) * 0.5); --foot: calc(var(--u) * 0.2); }
   .case-facts, .case-brief, .case-highlight, .case-end, .case-shot, .case-shot:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .case-highlight { margin: 0; padding: 2.5rem var(--edge); }
   .case-shot:nth-child(even) .case-frame { order: 0; }

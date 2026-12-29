@@ -24,7 +24,7 @@ export function QuickContact() {
 
   useEffect(() => {
     // The hero already shows a large portrait, so the small one waits until that has gone.
-    const hero = document.querySelector(".hero");
+    const hero = document.querySelector(".hero, .lost");
     const scroll = () => setAtTop(!!hero && window.scrollY < window.innerHeight * 0.7);
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });

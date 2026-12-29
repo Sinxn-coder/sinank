@@ -26,6 +26,8 @@ export default async function ProjectPage({ params }: Props) {
   const project = find(id);
   const story = cases[id];
   const next = find(workOrder[(workOrder.indexOf(id) + 1) % workOrder.length]);
+  // Only the live products have a web address to show in the window.
+  const address = project.link.label === "Visit site" ? new URL(project.link.href).host : project.name;
   const review = story.review ? reviews.find((r) => r.project === id && r.quote) : undefined;
 
   return (
@@ -48,8 +50,15 @@ export default async function ProjectPage({ params }: Props) {
               {project.link.label}
             </a>
           </div>
-          <div className="case-device">
-            <Image src={project.image} alt={project.alt} width={1280} height={800} preload />
+          <div className="case-show">
+            <div className="case-window">
+              <p>{address}</p>
+              <Image src={`/work/${id}-wide.webp`} alt={project.alt} width={1600} height={1000} preload />
+            </div>
+            {/* DevDeck is a desktop app, so it has no phone version to show. */}
+            {id !== "devdeck" && (
+              <Image className="case-phone" src={`/work/${id}-mobile.webp`} alt="" width={520} height={1066} loading="eager" />
+            )}
           </div>
         </section>
 

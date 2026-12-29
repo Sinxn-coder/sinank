@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Malayalam } from "next/font/google";
 import Script from "next/script";
+import { PageLoader } from "../components/PageLoader";
 import { QuickContact } from "../components/QuickContact";
+import { anek } from "../lib/font";
 import { site } from "../lib/seo";
 import "./globals.css";
-
-const anek = Anek_Malayalam({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anek",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
@@ -29,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <i className="bar-tint" data-edge="bottom" aria-hidden="true" />
         {children}
         <QuickContact />
+        <PageLoader />
         {/* Visitor stats. Only counts the real site, not localhost or previews. */}
         <Script
           src="https://cloud.umami.is/script.js"
