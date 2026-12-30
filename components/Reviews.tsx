@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { projects, reviews } from "../lib/content";
 import { useSeen } from "../lib/useSeen";
@@ -24,7 +24,17 @@ export function Reviews() {
   const [drag, setDrag] = useState(0);
   const start = useRef<number | null>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const names = useRef<HTMLUListElement>(null);
   const seen = useSeen(stage);
+
+  // On phones the names are one swipeable row: keep the current one in the middle.
+  useEffect(() => {
+    const row = names.current;
+    const name = row?.children[active] as HTMLElement | undefined;
+    if (!row || !name) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: name.offsetLeft - (row.clientWidth - name.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+  }, [active]);
 
   if (!count) return null;
 
@@ -124,7 +134,7 @@ export function Reviews() {
       </div>
 
       {count > 1 && (
-        <ul className="reviews-names">
+        <ul className="reviews-names" ref={names}>
           {cards.map((c, i) => (
             <li key={c.project} className={`tone-${c.project}`}>
               <button type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{c.platform.name}</button>

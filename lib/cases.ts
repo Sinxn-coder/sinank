@@ -8,6 +8,10 @@ export type Case = {
   brief: string;
   answer: string;
   highlight?: { title: string; text: string; ask: string; reply: string };
+  /** A bill visitors can split themselves, right on the page. */
+  split?: { title: string; text: string };
+  /** The app’s screens, shown as phones, when there is no website to put in a browser window. */
+  phones?: string[];
   shots: Shot[];
   also: string[];
   now: string;
@@ -144,6 +148,51 @@ export const cases: Record<string, Case> = {
     ],
     now: "An earlier version is in use on campus. I’m building an improved one from the feedback. The screens here come from the product demo.",
     review: true,
+  },
+  homiepay: {
+    search: "HomiePay, a bill splitting app for friends",
+    client: "My own product, for friends, roommates and families",
+    status: "Coming soon",
+    brief:
+      "Sharing costs is simple until someone has to do the maths. One person paid for the hotel, another for dinner, two people skipped dessert, and a week later nobody is sure who owes what.",
+    answer:
+      "I built a mobile app in React Native that keeps the whole group’s spending in one place. Everyone adds what they paid, and it works out what each person owes or is owed.",
+    split: {
+      title: "Go on, split the bill",
+      text: "Tap who had what and watch each share change. HomiePay does this with real bills, so nobody pays for a dessert they didn’t eat.",
+    },
+    phones: ["/work/homiepay-items.webp", "/work/homiepay-group.webp", "/work/homiepay-settle.webp"],
+    shots: [
+      {
+        image: "/work/homiepay-join.webp",
+        alt: "HomiePay preview showing a group code and the three people who joined",
+        title: "One code and everyone’s in",
+        text: "Start a group for a trip, a flat or a family, then share its code. Friends enter it to join.",
+        size: [520, 1066],
+      },
+      {
+        image: "/work/homiepay-owes.webp",
+        alt: "HomiePay preview: Anu owes you 1,630 rupees and Rahul owes you 1,690 rupees",
+        title: "It does the maths",
+        text: "Every expense updates the balances, so each person can see exactly what they owe or are owed.",
+        size: [1280, 560],
+      },
+      {
+        image: "/work/homiepay-offline.webp",
+        alt: "HomiePay preview working offline, with one expense waiting to sync",
+        title: "No signal, no problem",
+        text: "Add an expense anywhere. It’s kept on the phone and syncs to the cloud once you’re back online.",
+        size: [520, 1066],
+      },
+    ],
+    also: [
+      "Groups for trips, homes, families and friends",
+      "Bills split between everyone or item by item",
+      "Payments tracked until everyone is settled",
+      "Balances the whole group can see",
+      "Cloud sync through Supabase",
+    ],
+    now: "HomiePay is coming soon. The screens here are previews I drew to show how it works, with made-up names and amounts, so the finished app may look different.",
   },
   aynal: {
     search: "Aynal, a mosque management app",

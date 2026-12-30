@@ -101,7 +101,7 @@ export function Work() {
                     >
                       See the project
                     </Link>
-                    <a
+                    {p.link.href ? <a
                       className="text-link"
                       href={p.link.href}
                       target="_blank"
@@ -112,7 +112,7 @@ export function Work() {
                       onFocus={() => bringUp(i)}
                     >
                       {p.link.label}
-                    </a>
+                    </a> : <span className="work-soon">{p.link.label}</span>}
                   </div>
                 </div>
                 <span className="work-progress" aria-hidden="true" />

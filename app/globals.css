@@ -9,6 +9,7 @@
   --grape: #a985f5;
   --orchid: #f78fdf;
   --aqua: #4cc4d9;
+  --lime: #b8e03a;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(3.5rem, 6vw, 5.5rem);
   --edge: max(var(--gutter), (100vw - 84rem) / 2);
@@ -22,6 +23,7 @@
 .tone-aynal { --tone: var(--marigold); }
 .tone-chatishai { --tone: var(--grape); }
 .tone-vaaniqa { --tone: var(--aqua); }
+.tone-homiepay { --tone: var(--lime); }
 .tone-devdeck { --tone: var(--orchid); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -923,6 +925,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes show-panel { from { clip-path: inset(100% 0 0 round 1.5rem); } to { clip-path: inset(0 round 1.5rem); } }
 @keyframes show-window { from { transform: translateY(14cqw); opacity: 0; } }
 @keyframes show-phone { from { transform: translateY(22cqw); opacity: 0; } }
+.soon { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 3rem; margin-top: 1.5rem; padding: 0.2rem 1.25rem 0; border: 2px solid var(--ink); font-weight: 650; }
+.soon::before { content: ""; width: 0.65rem; height: 0.65rem; margin-top: -0.2rem; background: var(--ink); }
+.case-intro .soon { margin: 0; font-size: 1.05rem; }
+.work-soon { color: var(--ink-soft); font-weight: 600; }
+/* A phone app has no browser window, so three of its screens stand side by side. */
+.case-phones img { position: absolute; top: 14cqw; left: 6cqw; width: 28cqw; height: auto; border: 0.8cqw solid var(--ink); border-radius: 4.4cqw; box-shadow: 0 2.5cqw 5cqw -1cqw rgb(42 11 38 / 0.4); transition: transform 0.7s var(--settle); animation: show-phone 1s 0.5s var(--settle) backwards; }
+.case-phones img:nth-child(3) { left: 66cqw; animation-delay: 0.65s; }
+.case-phones img:nth-child(2) { z-index: 1; top: 5cqw; left: 34cqw; width: 32cqw; border-radius: 5cqw; animation-delay: 0.3s; }
+.case-phones:hover img { transform: translateY(1cqw); }
+.case-phones:hover img:nth-child(2) { transform: translateY(-1.5cqw); }
+
+/* The bill visitors can split */
+.split { padding: clamp(1.25rem, 2.6vw, 2.25rem); background: #fff; color: var(--ink); }
+.split ul { list-style: none; }
+.split li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.25rem; padding: 0.8rem 0; border-bottom: 1px solid #e4dbe6; }
+.split li p { display: grid; font-size: 1.1rem; line-height: 1.25; }
+.split li p span { font-size: 1rem; color: var(--ink-soft); }
+.split li div { display: flex; gap: 0.35rem; }
+.split button { position: relative; isolation: isolate; min-width: 3.9rem; min-height: 2.75rem; padding: 0.15rem 0.75rem 0; border: 2px solid var(--ink); background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; overflow: clip; transition: transform 0.15s; }
+.split button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tone); transform: translateY(101%); transition: transform 0.35s var(--settle); }
+.split button[aria-pressed="true"]::before { transform: none; }
+.split button:active { transform: scale(0.95); }
+.split button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.split-shares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; margin-top: 1.25rem; }
+.split-shares div { position: relative; isolation: isolate; display: grid; align-content: end; height: 9rem; padding: 0.7rem 0.8rem; background: #f3eef5; line-height: 1.2; overflow: clip; }
+/* Each person's slab rises with their share. */
+.split-shares div::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tone); transform-origin: bottom; transform: scaleY(min(1, calc(0.12 + var(--share) * 1.6))); transition: transform 0.6s var(--spring); }
+.split-shares strong { font-size: clamp(1.25rem, 2vw, 1.7rem); font-stretch: 108%; letter-spacing: -0.03em; animation: split-tick 0.35s var(--settle); }
+.case-highlight .split-note { max-width: none; margin-top: 0.9rem; font-size: 1rem; color: var(--ink-soft); }
+@keyframes split-tick { from { transform: translateY(0.5em); opacity: 0; } }
 .case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; padding: 1.75rem var(--edge); border-bottom: 1px solid #d9d0dc; }
 .case-facts dt { color: var(--ink-soft); }
 .case-facts dd { font-size: 1.15rem; font-weight: 650; line-height: 1.35; }
@@ -1265,6 +1297,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .case-device img { width: 100%; }
   .case-show { max-width: none; margin-bottom: 0.75rem; }
   .case-show::before { border-radius: 1rem; }
+  .split li div { width: 100%; }
+  .split button { flex: 1; }
   .lost-copy { grid-template-columns: minmax(0, 1fr); padding: 6.5rem var(--edge) 1.5rem; }
   .lost h1 { font-size: clamp(2.3rem, 11vw, 3.5rem); }
   .lost-copy p { font-size: 1.1rem; }
@@ -1281,8 +1315,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .reviews-head h2 { font-size: clamp(1.3rem, 6.4vw, 2rem); white-space: nowrap; }
   .reviews-arrows button { width: 2.75rem; height: 2.75rem; }
   /* Two short rows that stop before the contact button. */
-  .reviews-names { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(0.9rem, 5vw, 1.5rem); padding-right: 5.5rem; }
-  .reviews-names button { font-size: clamp(0.85rem, 3.9vw, 1.15rem); }
+  /* One row to swipe. The faded edges show there is more. */
+  .reviews-names { position: relative; flex-wrap: nowrap; justify-content: start; gap: 1.5rem; padding-right: 5.5rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 3rem), transparent); }
+  .reviews-names::-webkit-scrollbar { display: none; }
+  .reviews-names li { flex: none; }
+  .reviews-names button { white-space: nowrap; }
   .ring { --gap: 88%; --thick: 1.5rem; }
   .review { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; width: 76vw; min-height: 27rem; padding: 0 1.5rem 1.5rem; }
   /* Keeps the names clear of the quick contact button. */

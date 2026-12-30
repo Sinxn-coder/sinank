@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BillSplit } from "../../../components/BillSplit";
 import { Reveal } from "../../../components/Reveal";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { JsonLd } from "../../../components/JsonLd";
@@ -27,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const story = cases[id];
   const next = find(workOrder[(workOrder.indexOf(id) + 1) % workOrder.length]);
   // Only the live products have a web address to show in the window.
-  const address = project.link.label === "Visit site" ? new URL(project.link.href).host : project.name;
+  const address = project.link.href && project.link.label === "Visit site" ? new URL(project.link.href).host : project.name;
   const review = story.review ? reviews.find((r) => r.project === id && r.quote) : undefined;
 
   return (
@@ -39,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="case-intro">
             <h1>{project.name}</h1>
             <p>{project.summary}</p>
-            <a
+            {project.link.href ? <a
               className="button"
               href={project.link.href}
               target="_blank"
@@ -48,9 +49,13 @@ export default async function ProjectPage({ params }: Props) {
               data-umami-event-project={project.name}
             >
               {project.link.label}
-            </a>
+            </a> : <p className="soon">{project.link.label}</p>}
           </div>
-          <div className="case-show">
+          {story.phones ? (
+            <div className="case-show case-phones" role="img" aria-label={project.alt}>
+              {story.phones.map((src) => <Image key={src} src={src} alt="" width={520} height={1066} preload />)}
+            </div>
+          ) : <div className="case-show">
             <div className="case-window">
               <p>{address}</p>
               <Image src={`/work/${id}-wide.webp`} alt={project.alt} width={1600} height={1000} preload />
@@ -59,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
             {id !== "devdeck" && (
               <Image className="case-phone" src={`/work/${id}-mobile.webp`} alt="" width={520} height={1066} loading="eager" />
             )}
-          </div>
+          </div>}
         </section>
 
         <dl className="case-facts">
@@ -72,6 +77,16 @@ export default async function ProjectPage({ params }: Props) {
           <div><h2>The brief</h2><p>{story.brief}</p></div>
           <div><h2>What I built</h2><p>{story.answer}</p></div>
         </section>
+
+        {story.split && (
+          <section className="case-highlight case-split">
+            <div>
+              <h2>{story.split.title}</h2>
+              <p>{story.split.text}</p>
+            </div>
+            <BillSplit />
+          </section>
+        )}
 
         {story.highlight && (
           <section className="case-highlight">

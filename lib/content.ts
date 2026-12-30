@@ -5,7 +5,8 @@ export type Project = {
   stack: string;
   image: string;
   alt: string;
-  link: { label: string; href: string };
+  /** Leave out href when there is nothing to open yet. */
+  link: { label: string; href?: string };
 };
 
 // The first five are the hero slabs from left to right, chosen so neighbouring colours mix cleanly.
@@ -64,13 +65,22 @@ export const projects: Project[] = [
     alt: "VaaniQA home page flagging an unverified booking in a transcript",
     link: { label: "View code", href: "https://github.com/Sinxn-coder/VaaniQA" },
   },
+  {
+    id: "homiepay",
+    name: "HomiePay",
+    summary: "Mobile app for sharing expenses. Friends and roommates split bills, even item by item, and see who owes whom.",
+    stack: "React Native, Supabase",
+    image: "/work/homiepay.webp",
+    alt: "Three HomiePay previews: a dinner split by item, a group’s expenses and the balances to settle",
+    link: { label: "Coming soon" },
+  },
 ];
 
 // The hero has room for five slabs.
-export const heroProjects = projects.filter((p) => p.id !== "vaaniqa");
+export const heroProjects = projects.slice(0, 5);
 
 // Phones show the first three on stage, so lead with the live products.
-export const workOrder = ["minibakes", "chatishai", "liblet", "aynal", "vaaniqa", "devdeck"];
+export const workOrder = ["minibakes", "chatishai", "liblet", "homiepay", "aynal", "vaaniqa", "devdeck"];
 
 export const services = [
   { id: "web", title: "Websites and web apps", text: "From a simple business site to a full product with accounts and a database." },

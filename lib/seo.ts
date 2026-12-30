@@ -122,7 +122,7 @@ export const projectData = (id: string) => {
     url: `${site}/work/${id}`,
     image: `${site}/share/${id}.jpg`,
     creator: { "@id": person },
-    sameAs: p.link.href,
+    ...(p.link.href && { sameAs: p.link.href }),
   };
 };
 
